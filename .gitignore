@@ -37,3 +37,7 @@ data/private/
 *.xlsx
 *.ofx
 *.qif
+
+# Vercel CLI
+.vercel
+
