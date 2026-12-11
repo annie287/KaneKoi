@@ -41,3 +41,4 @@ data/private/
 # Vercel CLI
 .vercel
 
+.env*
