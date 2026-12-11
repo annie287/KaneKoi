@@ -6,3 +6,7 @@ type Transaction = {
     balance: number;
     description: string;
 }
+
+export type ToCentsResult =
+  | { ok: true;  cents: number }
+  | { ok: false; error: string };
