@@ -44,7 +44,18 @@ describe('splitLines', () => {
     it('successfully split line with multiple\r or \n', ()=> {
         expect(splitLines('Date,Amount\n\n14/07/26,3.20\r\n14/08/26,3.50')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50']);
     })
-
+    it('successfully ignore trailing newline', ()=> {
+        expect(splitLines('Date,Amount\n14/07/26,3.20\n14/08/26,3.50\n')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50']);
+    })
+    it('ignores whitespace-only lines', ()=> {
+        expect(splitLines('Date,Amount\n   \n14/07/26,3.20\n14/08/26,3.50\n')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50'])
+    })        
+    it('returns [] for an empty string', ()=> {
+        expect(splitLines('')).toStrictEqual([]);
+    })
+    it('returns one line when there is no newline', ()=> {
+        expect(splitLines('Date,Amount')).toStrictEqual(['Date,Amount']);
+    })
 })
 
 //Test for description
