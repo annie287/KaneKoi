@@ -1,6 +1,6 @@
 
 import { describe, it, expect } from 'vitest';
-//import { parseCsv } from './parseCsv';
+import { splitLines } from './parseCsv';
 import { toCents } from './toCents';
 
 
@@ -27,6 +27,22 @@ describe('toCents', () => {
     })
     it('Error -- too many decimal points', () => {
         expect(toCents('2.546')).toStrictEqual({ ok: false, error: expect.any(String) });
+    })
+
+})
+
+describe('splitLines', () => {
+    it('successfully split line with \n', ()=> {
+        expect(splitLines('Date,Amount\n14/07/26,3.20\n14/08/26,3.50')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50']);
+    })
+    it('successfully split line with \r', ()=> {
+        expect(splitLines('Date,Amount\r14/07/26,3.20\n14/08/26,3.50')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50']);
+    })
+    it('successfully split line with \r and \n', ()=> {
+        expect(splitLines('Date,Amount\r\n14/07/26,3.20\n14/08/26,3.50')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50']);
+    })
+    it('successfully split line with multiple\r or \n', ()=> {
+        expect(splitLines('Date,Amount\n\n14/07/26,3.20\r\n14/08/26,3.50')).toStrictEqual(['Date,Amount', '14/07/26,3.20', '14/08/26,3.50']);
     })
 
 })
