@@ -61,9 +61,39 @@ describe('splitLines', () => {
 //Test for description
 //1. test a string is one field (e.g. "MYER, SYDNEY CITY")
 
-describe('toCents', () => {
-    it('Successfully return ')
-
+describe('parseLine', () => {
+    it('Successfully parse the line contain comma inside description', () => {
+        expect(parseLine('"MYER, SYDNEY CITY"'))
+            .toStrictEqual({ ok: true, value: ['MYER, SYDNEY CITY'] });
+    });
+    it('Successfully parse the line contain multiple fields with comma and quote', () => {
+        expect(parseLine('01/12/2026,-89.99,"MYER, SYDNEY CITY",3053.81'))
+            .toStrictEqual({ ok: true, value: ['01/12/2026', '-89.99', 'MYER, SYDNEY CITY', '3053.81'] });
+    });
+    it('Successfully parse the line with every field quoted', () => {
+        expect(parseLine('"a","b","c"'))
+            .toStrictEqual({ ok: true, value: ['a', 'b', 'c'] });
+    });
+    it('Successfully parse of empty field', () => {
+        expect(parseLine(',b,c'))
+            .toStrictEqual({ ok: true, value: ['', 'b', 'c'] });
+    });
+    it('Successfully parse without trim', () => {
+        expect(parseLine('a, b ,c'))
+            .toStrictEqual({ ok: true, value: ['a', ' b ', 'c'] });
+    });
+    it('Successfully parse a trailing empty field', () => {
+        expect(parseLine('a,b,'))
+            .toStrictEqual({ ok: true, value: ['a', 'b', ''] });
+    });
+    it('Successfully parse an empty line', () => {
+        expect(parseLine(''))
+            .toStrictEqual({ ok: true, value: [''] });
+    });
+    it('Error: quote never closed', () => {
+        expect(parseLine('a,"b,c'))
+            .toStrictEqual({ ok: false, error: expect.any(String) });
+    });
 });
 
 
