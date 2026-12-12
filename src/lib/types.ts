@@ -22,6 +22,7 @@ export type ParseCseResult = {
     errors: RowError;
 };
 
-export type Result<T> = 
-    |{ok: true; value: T}
+
+export type ParseLineResult = 
+    |{ok: true; value: string[]}
     |{ok: false; error: string};

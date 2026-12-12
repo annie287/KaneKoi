@@ -1,6 +1,6 @@
 
 import { describe, it, expect } from 'vitest';
-import { splitLines } from './parseCsv';
+import { splitLines, parseLine } from './parseCsv';
 import { toCents } from './toCents';
 
 
@@ -60,6 +60,12 @@ describe('splitLines', () => {
 
 //Test for description
 //1. test a string is one field (e.g. "MYER, SYDNEY CITY")
+
+describe('toCents', () => {
+    it('Successfully return ')
+
+});
+
 
 //Test for bad data
 //1. A row with a non-number amount doesn't crash the whole parse

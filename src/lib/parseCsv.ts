@@ -1,12 +1,12 @@
 
 //import type {ParseCseResult, RowError} from './types';
-import type {Result} from './types';
+import type {ParseLineResult} from './types';
 
 export function splitLines(input: string): string[]{
     const lines = input.split(/\r\n|\r|\n/);
     return lines.filter(line => line.trim() !== '');
 }
-export function parseLine(line: string): Result<string[]> {
+export function parseLine(line: string): ParseLineResult {
     const fields: string[] = [];
     let current = '';
     let inQuote = false;
